@@ -11,3 +11,19 @@ generator client {
 datasource db {
   provider = "mysql"
 }
+
+enum gameType{
+  stratégiai
+  családi
+  parti
+}
+
+model boardgame{
+  id Int @id @default(autoincrement())
+  name String 
+  playerCount Int
+  inStock Boolean @default(true)
+  type gameType
+  playTime Int
+  price Int
+}
